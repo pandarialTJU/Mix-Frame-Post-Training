@@ -1,0 +1,37 @@
+# Paper-aligned MFPT run: post-train on ASVspoof 5, then fine-tune on ASVspoof 2019 LA.
+# Values absent from the paper are explicitly marked as release defaults in docs/REPRODUCTION.md.
+model:
+  model_name_or_path: microsoft/wavlm-large
+  revision: c1423ed94bb01d80a3f5ce5bc39f6026a0f4828c
+  lora_rank: 32
+  lora_alpha: 64
+  lora_dropout: 0.05
+  num_layers: 24
+  hidden_dim: 1024
+  gradient_checkpointing: true
+
+sample_rate: 16000
+num_samples: 64600
+frame_stride_samples: 320
+mix_ratio: [0.10, 0.30]
+precision: bf16
+num_workers: 8
+gradient_accumulation_steps: 1
+max_grad_norm: 1.0
+
+stages:
+  posttrain:
+    # 4 GPUs x 64 examples/GPU = paper's global batch size of 256.
+    batch_size_per_gpu: 64
+    learning_rate: 0.0004
+    weight_decay: 0.0001
+    betas: [0.9, 0.999]
+    warmup_ratio: 0.03
+    epochs: 15
+  finetune:
+    batch_size_per_gpu: 64
+    learning_rate: 0.00005
+    weight_decay: 0.005
+    betas: [0.9, 0.999]
+    warmup_ratio: 0.03
+    epochs: 20

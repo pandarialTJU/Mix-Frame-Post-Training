@@ -1,0 +1,10 @@
+# Install PyTorch with a wheel matching the host CUDA runtime before this file.
+torch==2.5.1
+transformers==4.48.3
+peft==0.14.0
+accelerate==1.2.1
+numpy==1.26.4
+scipy==1.13.1
+soundfile==0.13.1
+scikit-learn==1.5.2
+PyYAML==6.0.2

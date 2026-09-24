@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the MFPT paper."
+title: "Supervised Post-training of Speech Foundation Models for Robust Adaptation in Speech Deepfake Detection"
+authors:
+  - family-names: Pan
+    given-names: Zihan
+  - family-names: Sailor
+    given-names: Hardik
+  - family-names: Wu
+    given-names: Jinyang
+version: 0.1.0
+date-released: 2026-09-24
+url: https://github.com/pandarialTJU/Mix-Frame-Post-Training
+identifiers:
+  - type: other
+    value: arXiv:2606.25328
+    description: Preprint identifier

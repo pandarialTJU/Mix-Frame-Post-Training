@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Experiment artifacts / private data / model weights
+data/
+outputs/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.wav
+*.flac
+*.mp3
+*.scp
+*.tsv
+*.csv
+*.jsonl
+*.log
+wandb/
+tensorboard/
+
+# Local configuration and secrets
+.env
+.env.*
+*.local.yaml
+*.local.yml
